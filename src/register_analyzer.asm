@@ -53,5 +53,15 @@ mov rbp , rsp ; for correct debugging
     
     mov rax, [rbx + 32] ; 50
     mov [res_elem4], rax
+     ;Part 3
+    ; Part A zero flag
+    mov rax, 25
+    sub rax, 25
+    ; Part B  carry and C sign 
+    mov ax, 3
+    sub ax, 5
+    ; Part D overflow
+    mov al, 127
+    add al, 1
     xor rax, rax
     ret
