@@ -5,11 +5,13 @@ value_b dq 250 ; 64 bits
 value_c dq 500 ; 64 bits
 byte_data db 0x3A ; 8 bits
 word_data dw 0x1234 ; 16 bits
-
+numbers dq 10, 20, 30, 40, 50 ; array of 5 64bit integers
 
 section .bss
-
-
+res_indirect resq 1 ; Task 2, value from rbx
+res_elem1 resq 1 ; Task 4, number from array (20)
+res_elem2 resq 1 
+res_elem4 resq 1
 
 
 section .text
@@ -27,5 +29,29 @@ mov rbp , rsp ; for correct debugging
     mov al, 0x55 ; modify al, low 8 bits
     mov ax, 0x1122 ; modify ax, low 16 bits
     mov eax, 0xAABBCCDD ; modify eax and clears upper 32 bits of rax
+     ; Part 2 A
+    mov rax, rbx ; register addressing
+    mov rcx, 100 ; immediate addressing
+    mov rdx, 0x1234
+    ; Part 2 B
+    ; Task 1
+    mov rax, [number] ; load fist element directly
+    ; Task 2
+    lea rbx, [number] ; load base addres of array into rbx
+    mov rax, [rbx] ; access first elem though rbx
+    mov [res_indirect], rax ; store in memory
+    ; Task 3
+    mov rcx, 2 ; index = 2
+    mov rax, [ rbx + rcx*8] ; access 30 in 8 bytes
+    ; Task 4
+    mov rax, [rbx + 8] ;20
+    mov [res_elem1], rax
+    
+    
+    mov rax, [rbx + rcx*8] ; 30
+    mov [res_elem2], rax
+    
+    mov rax, [rbx + 32] ; 50
+    mov [res_elem4], rax
     xor rax, rax
     ret
