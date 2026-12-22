@@ -63,5 +63,33 @@ mov rbp , rsp ; for correct debugging
     ; Part D overflow
     mov al, 127
     add al, 1
+     ;Part 3
+    ; Part A zero flag
+    mov rax, 25
+    sub rax, 25
+    ; Part B  carry and C sign 
+    mov ax, 3
+    sub ax, 5
+    ; Part D overflow
+    mov al, 127
+    add al, 1
+    ; Part 4
+    ; Part A, and
+    mov al, [bit_a]
+    and al, [bit_b] ; 0x3C AND 0x0F = 0x0C 0000 1100
+    mov [res_and], al ; store result in memory
+    ; Part B, or
+    mov al, [bit_a]
+    or al, [bit_b] ; 0x3C OR 0x0F = 0x3F 0011 1111
+    mov [res_or], al ; store
+    ; Part C, xor
+    mov al, [bit_a]
+    xor al, [bit_a] ; 0x3C XOR 0x0F = 0x33 0011 0011
+    mov [res_xor], al ; store
+    ; Part D, not
+    mov al, [bit_a]
+    not al ; NOT 0x3C 1100 0011
+    mov [res_not], al 
+    
     xor rax, rax
     ret
